@@ -201,3 +201,32 @@
   - 用 `setTimeout(() => window.focus(), ...)` 在 Safari 为前台时后台运行于 DSH 页面；计时器因后台节流被延迟，但最终将 DSH 带到前台（`lsappinfo` 确认）。没有人工点击真实系统通知验证 `onclick` 的具体时序。
   - 未做：真实一轮模型回复结束/真实审批/提问事件的端到端触发（由 Host 契约探针直接驱动监听器验证逻辑，未在 UI 里故意触发审批或提问）；真实点击系统通知；窗口隐藏/最小化时点击后的窗口显示；系统权限撤销状态。
   - 安装后已关闭测试打开的设置页和开发者工具；系统通知设置中的 DSH 登记仍保留（上一轮调研副作用）。
+
+## 2026-12-25 设置页内置功能样式对齐内置设置项（v0.1.1）
+
+### 目的与范围
+
+- 按用户要求对设置页的内置功能区做 **UI 样式优化**，字体层级、卡片、行分隔与开关组件参照 DSH 内置设置项；不改通知触发、Host API、状态文件格式或功能语义。
+- 同时让「已登记的调用方」区域沿用同一套设置页样式，保持页面字体、卡片与行间距一致。
+
+### 可行性
+
+- 读取了 DSH 内置设置的真实源样式，作为本次对齐基准：
+  - `dsh-client-ui-settings-general/src/client/GeneralSection.module.css`：页面标题 `18px/28px`、字重 500；分组标题 `13px/22px`、字重 500；卡片 `padding: 0 16px`、`0.5px` 边框、`var(--dsw-radius-xl)`、`var(--dsw-alias-settings-card-fill)`。
+  - `dsh-client-ui-settings-general/src/client/DeveloperToolsRow.module.css`：设置行为 `padding: 16px 0`、`border-bottom: 0.5px solid var(--dsw-alias-border-l2)`；标题 `14px/20px`；说明 `margin-top: 4px`、`12px/18px`、`label-secondary`。
+  - `dsh-client-ui-primitives/src/client/Switch.tsx` / `Switch.module.css`：36×20 轨道、2px 内边距、16px 圆形 thumb；关闭轨道 `border-l3`、开启 `brand-primary`；thumb 关闭用 `--dsw-alias-switch-thumb`，开启用 `--dsw-alias-label-primary-foreground`；焦点环使用 `--dsw-focus-ring-*` token。
+- 继续遵守 dsh-doc 的 Client 插件实践：不 require `dsh-client-ui-primitives`，而是复制同样的标记、token 与交互（保留 `role="switch"`、`aria-checked`、`aria-label`、disabled 与焦点环）。
+
+### 核心进路
+
+- `client.js` 的 `STYLE_TEXT` 改为内置设置页的字号/行高/字重、`settings-card-*` 卡片 token、行分隔与内边距；页面结构改成「页头 + 分组标题 + 卡片 + 设置行」，分组内可带说明文字。
+- 内置功能开关改为内置 `Switch` 的结构：按钮内放一个 `.dsn-switch-thumb` span，由 CSS 状态决定位置与颜色；可访问名回到功能标题本身，状态仍由 `aria-checked` 表达。
+- 调用方列表也使用相同的卡片、行分隔、14px/20px 名称、12px/18px 次要信息与说明。
+- 不修改 CSS 之外的行为；`package.json` 版本由 `0.1.0` 升至 `0.1.1`（UI 样式变化），README 的 Harness 版本声明保持 `0.3.0-rc.5`。
+
+### 问题与解决办法
+
+- 优化后的 Client 代码由 DSH 的 Client HMR 直接送到已打开页面，无需重启 Host；在 DSH 设置中实际打开「系统通知」页并与「通用设置」页对照，页面标题、分组标题、卡片、设置行与开关的字号/间距/圆角层级一致。
+- UI 改造后重新用页面开关切到关闭再切回启用，确认 `aria-checked` 与 Host 状态仍联动，恢复两项启用。
+- `npm run verify` 全部通过；`git diff --check` 无空白问题。改样式期间出现并已删除 macOS sidecar（`.DS_Store`），提交前工作区只保留 `client.js`、`package.json` 与本 FEASIBILITY 记录的预期变更。
+- 未对窄窗口/移动宽度做专门适配回归；页面宽度与内置设置页一致使用 100% 可伸缩布局，不新增固定宽度。

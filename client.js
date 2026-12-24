@@ -89,33 +89,38 @@ window.__ModuleLoader__.load({
 
     /** Styles use only host theme tokens so light/dark follow the app. */
     const STYLE_TEXT = `
-.dsn-page { display: flex; flex-direction: column; gap: 16px; max-width: 840px; padding: 4px 0 28px; color: var(--dsw-alias-label-primary); }
-.dsn-title { margin: 0; font-size: 16px; font-weight: 600; line-height: 24px; }
-.dsn-intro { margin: 0; font-size: 13px; color: var(--dsw-alias-label-tertiary); line-height: 1.6; }
-.dsn-card { padding: 14px 16px; border: .5px solid var(--dsw-alias-border-l1); border-radius: var(--dsw-radius-md, 12px); background: var(--dsw-alias-bg-layer-2); }
-.dsn-card-title { margin: 0 0 4px; font-size: 12px; font-weight: 600; letter-spacing: .06em; text-transform: uppercase; color: var(--dsw-alias-label-tertiary); }
-.dsn-card-note { margin: 0 0 10px; font-size: 12px; line-height: 1.5; color: var(--dsw-alias-label-tertiary); }
-.dsn-module + .dsn-module { border-top: .5px solid var(--dsw-alias-border-l1); }
-.dsn-module { display: flex; align-items: flex-start; justify-content: space-between; gap: 16px; padding: 11px 0; }
-.dsn-module-copy { min-width: 0; display: flex; flex-direction: column; gap: 2px; }
-.dsn-module-label { font-size: 13px; font-weight: 500; line-height: 1.5; }
-.dsn-module-description { font-size: 12px; line-height: 1.5; color: var(--dsw-alias-label-tertiary); }
-.dsn-switch { position: relative; flex: none; width: 36px; height: 20px; margin-top: 1px; padding: 0; border: 0; border-radius: 999px; background: var(--dsw-alias-border-l2); cursor: pointer; transition: background-color 120ms ease; }
+.dsn-section { display: flex; flex-direction: column; gap: 28px; width: 100%; min-width: 0; padding: 8px 0; color: var(--dsw-alias-label-primary); }
+.dsn-header { display: flex; flex-direction: column; gap: 6px; min-width: 0; }
+.dsn-title { margin: 0; font-size: 18px; line-height: 28px; font-weight: 500; }
+.dsn-intro { margin: 0; font-size: 13px; line-height: 20px; color: var(--dsw-alias-label-tertiary); }
+.dsn-group { display: flex; flex-direction: column; gap: 10px; min-width: 0; }
+.dsn-group-head { display: flex; flex-direction: column; gap: 2px; min-width: 0; }
+.dsn-group-title { margin: 0; font-size: 13px; line-height: 22px; font-weight: 500; color: var(--dsw-alias-label-primary); }
+.dsn-group-note { margin: 0; font-size: 12px; line-height: 18px; color: var(--dsw-alias-label-secondary); }
+.dsn-card { min-width: 0; padding: 0 16px; border: .5px solid var(--dsw-alias-settings-card-stroke, var(--dsw-alias-border-l2)); border-radius: var(--dsw-radius-xl, 16px); background: var(--dsw-alias-settings-card-fill, var(--dsw-alias-bg-layer-2)); }
+.dsn-module { display: flex; align-items: center; justify-content: space-between; gap: 24px; padding: 16px 0; border-bottom: .5px solid var(--dsw-alias-border-l2); }
+.dsn-module:last-child { border-bottom: 0; }
+.dsn-module-copy { min-width: 0; }
+.dsn-module-label { font-size: 14px; line-height: 20px; }
+.dsn-module-description { margin-top: 4px; font-size: 12px; line-height: 18px; color: var(--dsw-alias-label-secondary); }
+.dsn-switch { box-sizing: border-box; position: relative; flex: 0 0 auto; width: 36px; height: 20px; padding: 2px; border: 0; border-radius: 999px; corner-shape: round; background: var(--dsw-alias-border-l3); cursor: pointer; }
 .dsn-switch[aria-checked="true"] { background: var(--dsw-alias-brand-primary); }
-.dsn-switch:disabled { opacity: .5; cursor: default; }
-.dsn-switch::after { content: ""; position: absolute; top: 2px; left: 2px; width: 16px; height: 16px; border-radius: 50%; background: var(--dsw-alias-label-on-color, #fff); transition: transform 120ms ease; }
-.dsn-switch[aria-checked="true"]::after { transform: translateX(16px); }
-.dsn-switch:focus-visible { outline: 2px solid var(--dsw-alias-brand-primary); outline-offset: 2px; }
-.dsn-callers { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 10px; }
-.dsn-caller { display: flex; flex-direction: column; gap: 3px; padding: 10px 12px; border: .5px solid var(--dsw-alias-border-l1); border-radius: var(--dsw-radius-sm, 8px); background: var(--dsw-alias-bg-base); min-width: 0; }
+.dsn-switch:disabled { cursor: default; opacity: .5; }
+.dsn-switch:focus-visible { outline: var(--dsw-focus-ring-width, 2px) solid var(--dsw-focus-ring-color, var(--dsw-alias-state-business-primary)); outline-offset: 2px; }
+.dsn-switch-thumb { display: block; width: 16px; height: 16px; border-radius: 50%; corner-shape: round; background: var(--dsw-alias-label-primary-foreground); transition: transform 120ms ease; }
+.dsn-switch[aria-checked="false"] .dsn-switch-thumb { background: var(--dsw-alias-switch-thumb); }
+.dsn-switch[aria-checked="true"] .dsn-switch-thumb { transform: translateX(16px); }
+.dsn-callers { list-style: none; margin: 0; padding: 0; }
+.dsn-caller { display: flex; flex-direction: column; gap: 4px; min-width: 0; padding: 16px 0; border-bottom: .5px solid var(--dsw-alias-border-l2); }
+.dsn-caller:last-child { border-bottom: 0; }
 .dsn-caller-head { display: flex; align-items: baseline; flex-wrap: wrap; gap: 6px; min-width: 0; }
-.dsn-caller-name { font-size: 13px; font-weight: 600; overflow-wrap: anywhere; }
-.dsn-caller-version { font-size: 11px; color: var(--dsw-alias-label-tertiary); }
-.dsn-caller-id { align-self: flex-start; max-width: 100%; font-size: 11px; color: var(--dsw-alias-label-secondary); overflow-wrap: anywhere; }
-.dsn-caller-description { margin: 2px 0 0; font-size: 12px; line-height: 1.5; color: var(--dsw-alias-label-secondary); white-space: pre-wrap; overflow-wrap: anywhere; }
-.dsn-empty, .dsn-message { margin: 0; font-size: 12px; line-height: 1.5; color: var(--dsw-alias-label-tertiary); }
-.dsn-error { margin: 0; font-size: 12px; line-height: 1.5; color: var(--dsw-alias-state-error-primary); overflow-wrap: anywhere; }
-@media (prefers-reduced-motion: reduce) { .dsn-switch, .dsn-switch::after { transition: none; } }
+.dsn-caller-name { font-size: 14px; line-height: 20px; overflow-wrap: anywhere; }
+.dsn-caller-version { font-size: 12px; line-height: 18px; color: var(--dsw-alias-label-tertiary); }
+.dsn-caller-id { align-self: flex-start; max-width: 100%; margin: 0; font-size: 12px; line-height: 18px; color: var(--dsw-alias-label-tertiary); overflow-wrap: anywhere; }
+.dsn-caller-description { margin: 0; font-size: 12px; line-height: 18px; color: var(--dsw-alias-label-secondary); white-space: pre-wrap; overflow-wrap: anywhere; }
+.dsn-empty, .dsn-message { margin: 0; padding: 16px 0; font-size: 12px; line-height: 18px; color: var(--dsw-alias-label-tertiary); }
+.dsn-error { margin: 0; font-size: 12px; line-height: 18px; color: var(--dsw-alias-state-error-primary); overflow-wrap: anywhere; }
+@media (prefers-reduced-motion: reduce) { .dsn-switch-thumb { transition: none; } }
 `
 
     /** Same-origin request against the plugin's owner-only Host route. */
@@ -209,56 +214,65 @@ window.__ModuleLoader__.load({
       const modules = state?.modules ?? null
       const callers = Array.isArray(state?.callers) ? state.callers : []
 
-      return h('section', { className: 'dsn-page' },
-        h('h2', { className: 'dsn-title' }, t('title')),
-        h('p', { className: 'dsn-intro' }, t('intro')),
-
-        h('div', { className: 'dsn-card' },
-          h('h3', { className: 'dsn-card-title' }, t('modulesTitle')),
-          h('p', { className: 'dsn-card-note' }, t('modulesNote')),
-          state === null && error === null
-            ? h('p', { className: 'dsn-message' }, t('loading'))
-            : MODULE_ROWS.map((row) => {
-              const enabled = modules?.[row.id] === true
-              return h('div', { className: 'dsn-module', key: row.id },
-                h('div', { className: 'dsn-module-copy' },
-                  h('div', { className: 'dsn-module-label' }, t(row.labelKey)),
-                  h('div', { className: 'dsn-module-description' }, t(row.descriptionKey)),
-                ),
-                h('button', {
-                  type: 'button',
-                  role: 'switch',
-                  className: 'dsn-switch',
-                  'aria-checked': enabled ? 'true' : 'false',
-                  'aria-label': `${t(row.labelKey)} — ${enabled ? t('module.enabled') : t('module.disabled')}`,
-                  disabled: state === null || pendingId === row.id,
-                  onClick: () => { void toggle(row.id, !enabled) },
-                }),
-              )
-            }),
+      return h('div', { className: 'dsn-section' },
+        h('header', { className: 'dsn-header' },
+          h('h2', { className: 'dsn-title' }, t('title')),
+          h('p', { className: 'dsn-intro' }, t('intro')),
         ),
 
-        error !== null
-          ? h('p', { className: 'dsn-error', role: 'alert' }, `${state === null ? t('loadFailed') : t('toggleFailed')}: ${error}`)
-          : null,
-
-        h('div', { className: 'dsn-card' },
-          h('h3', { className: 'dsn-card-title' }, t('callersTitle')),
-          h('p', { className: 'dsn-card-note' }, t('callersNote')),
-          state === null
-            ? null
-            : callers.length === 0
-              ? h('p', { className: 'dsn-empty' }, t('callersEmpty'))
-              : h('ul', { className: 'dsn-callers' },
-                callers.map((caller) => h('li', { className: 'dsn-caller', key: caller.id },
-                  h('div', { className: 'dsn-caller-head' },
-                    h('span', { className: 'dsn-caller-name' }, caller.displayName),
-                    h('span', { className: 'dsn-caller-version' }, `v${caller.version}`),
+        h('section', { className: 'dsn-group' },
+          h('div', { className: 'dsn-group-head' },
+            h('h3', { className: 'dsn-group-title' }, t('modulesTitle')),
+            h('p', { className: 'dsn-group-note' }, t('modulesNote')),
+          ),
+          h('div', { className: 'dsn-card' },
+            state === null && error === null
+              ? h('p', { className: 'dsn-message' }, t('loading'))
+              : MODULE_ROWS.map((row) => {
+                const enabled = modules?.[row.id] === true
+                return h('div', { className: 'dsn-module', key: row.id },
+                  h('div', { className: 'dsn-module-copy' },
+                    h('div', { className: 'dsn-module-label' }, t(row.labelKey)),
+                    h('div', { className: 'dsn-module-description' }, t(row.descriptionKey)),
                   ),
-                  h('code', { className: 'dsn-caller-id' }, caller.id),
-                  h('p', { className: 'dsn-caller-description' }, caller.description),
-                )),
-              ),
+                  h('button', {
+                    type: 'button',
+                    role: 'switch',
+                    className: 'dsn-switch',
+                    'aria-checked': enabled ? 'true' : 'false',
+                    'aria-label': t(row.labelKey),
+                    disabled: state === null || pendingId === row.id,
+                    onClick: () => { void toggle(row.id, !enabled) },
+                  }, h('span', { className: 'dsn-switch-thumb', 'aria-hidden': true })),
+                )
+              }),
+          ),
+          error !== null
+            ? h('p', { className: 'dsn-error', role: 'alert' }, `${state === null ? t('loadFailed') : t('toggleFailed')}: ${error}`)
+            : null,
+        ),
+
+        h('section', { className: 'dsn-group' },
+          h('div', { className: 'dsn-group-head' },
+            h('h3', { className: 'dsn-group-title' }, t('callersTitle')),
+            h('p', { className: 'dsn-group-note' }, t('callersNote')),
+          ),
+          h('div', { className: 'dsn-card' },
+            state === null
+              ? null
+              : callers.length === 0
+                ? h('p', { className: 'dsn-empty' }, t('callersEmpty'))
+                : h('ul', { className: 'dsn-callers' },
+                  callers.map((caller) => h('li', { className: 'dsn-caller', key: caller.id },
+                    h('div', { className: 'dsn-caller-head' },
+                      h('span', { className: 'dsn-caller-name' }, caller.displayName),
+                      h('span', { className: 'dsn-caller-version' }, `v${caller.version}`),
+                    ),
+                    h('code', { className: 'dsn-caller-id' }, caller.id),
+                    h('p', { className: 'dsn-caller-description' }, caller.description),
+                  )),
+                ),
+          ),
         ),
       )
     }
