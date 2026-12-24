@@ -1,0 +1,7 @@
+# One Host row. The Host half serves the owner-only API and SSE stream, owns the
+# fixed built-in modules, and exposes the `ctx.systemNotifications` service for
+# other Host plugins. The Client half renders the system notifications and the
+# settings page.
+- insert:
+    - id: dsh-system-notification
+      name: '@local/dsh-system-notification'

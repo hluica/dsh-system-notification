@@ -1,0 +1,53 @@
+{
+  "name": "@local/dsh-system-notification",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "Simple macOS system notifications for DSH plugins: two fixed built-in triggers, a Host-plugin API, and a read-only caller registry.",
+  "license": "MIT",
+  "icon": "./icon.svg",
+  "exports": {
+    ".": "./index.js",
+    "./client": "./client.js",
+    "./package.json": "./package.json",
+    "./locale/*.json": "./locale/*.json"
+  },
+  "dsh": {
+    "bundle": {
+      "patch": "./cordis.patch.yml"
+    },
+    "client": {
+      "platform": "web",
+      "immediately": true,
+      "inject": [
+        "@deepseek-ai/dsh-client-ui-slots",
+        "@deepseek-ai/dsh-client-locale",
+        "@deepseek-ai/dsh-client-ui-settings"
+      ]
+    }
+  },
+  "files": [
+    "index.js",
+    "state.js",
+    "client.js",
+    "cordis.patch.yml",
+    "icon.svg",
+    "locale/*.json",
+    "README.md",
+    "LICENSE"
+  ],
+  "scripts": {
+    "build": "node scripts/build.mjs",
+    "rebuild": "node scripts/build.mjs --force",
+    "verify": "node scripts/verify.mjs",
+    "clean": "node scripts/build.mjs --clean",
+    "test": "node scripts/test.mjs"
+  },
+  "engines": {
+    "node": ">=20.0.0",
+    "dsh": "^0.3.0-rc.5"
+  },
+  "peerDependencies": {
+    "@deepseek-ai/dsh": "^0.3.0-rc.5"
+  }
+}

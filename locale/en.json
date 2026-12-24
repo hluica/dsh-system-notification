@@ -1,0 +1,6 @@
+{
+  "meta": {
+    "title": "System notifications",
+    "description": "Simple macOS notifications with fixed reply-complete and waiting-for-you triggers, a Host-plugin API, and a read-only registry of registered callers."
+  }
+}
