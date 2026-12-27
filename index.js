@@ -137,7 +137,7 @@ function sendJson(res, status, payload) {
 
 /**
  * Admit only the owner principal for this plugin's routes.
- * DSH 0.3 hands the already-admitted peer to a Web route. The connection
+ * DSH 0.4 hands the already-admitted peer to a Web route. The connection
  * fallback keeps carriers without a Web-server peer working.
  * @param ctx - Host context with `connection`.
  * @param req - Node request.
@@ -468,7 +468,7 @@ export function apply(ctx) {
     sendJson(res, known ? 405 : 404, { ok: false, error: known ? 'method not allowed' : 'not found' });
   }
 
-  ctx.inject(['webServer', 'connection', 'connection.authentication'], (apiCtx) => {
+  ctx.inject(['webServer', 'connection', 'connection:authentication'], (apiCtx) => {
     apiCtx.effect(() => apiCtx.webServer.register({
       kind: 'prefix',
       path: API_PREFIX,

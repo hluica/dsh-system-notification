@@ -136,7 +136,7 @@ export async function probeHost({ root, patchId, check }) {
 
     mod.apply(ctx);
     check('provides ctx.systemNotifications', service !== undefined && typeof service.registerCaller === 'function');
-    check('injects the owner-only web server surface', injections.some((deps) => deps.includes('webServer') && deps.includes('connection')));
+    check('injects the owner-only web server surface', injections.some((deps) => deps.includes('webServer') && deps.includes('connection') && deps.includes('connection:authentication')));
     check('registers the session completion observer', handlers.has('session/event'));
     check('prepends approval observer before the UI answerer', handlers.get('approval/request')?.options?.prepend === true);
     check('prepends question observer before the UI answerer', handlers.get('user-questions/request')?.options?.prepend === true);

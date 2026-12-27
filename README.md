@@ -1,6 +1,6 @@
 # @local/dsh-system-notification — 系统通知
 
-最后实质性修改于Harness版本：0.3.0-rc.5
+最后实质性修改于Harness版本：0.4.0-rc.1
 
 让 DeepSeek Harness 在 macOS 上发送简单的系统通知，提供一个面向 DSH 插件的开放 API，并把调用方信息只读地展示在设置页。首个版本只支持「自定义标题和文本」的通知；点击通知调用页面 `window.focus()` 尝试激活 DSH 窗口，其余显示与权限由 macOS 接管。
 
@@ -93,7 +93,7 @@ npm run clean
 
 ## 适用范围与边界
 
-- 仅考虑 **最新版 macOS（本机验证 27.3）+ DSH Desktop 0.3.0-rc.5**；低版本 macOS 与其他平台不在范围。
+- 仅考虑 **最新版 macOS（本机验证 27.3）+ DSH Desktop 0.4.0-rc.1**；低版本 macOS 与其他平台不在范围。
 - 仅“简单通知”：自定义标题和文本；不包含按钮、选单、回复输入框、声音、副标题、图标、分组、历史或通知中心管理。
 - 通知只能由存活的 DSH 桌面渲染页面发出。窗口隐藏时进程仍在，通常仍能收到；退出 DSH 后不会发送，也没有后台常驻或补发队列。
 - `Notification.permission` 只表示 Electron/Chromium 的页面权限，不等于 macOS 的系统授权。若用户在系统设置中关闭了 DSH 的通知，页面仍可能显示 `granted`，插件也不能可靠读取系统授权或保证首条通知显示。
