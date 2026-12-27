@@ -23,4 +23,4 @@
 
 - 无行为逻辑差异；探针不检查旧键所以不会因改名失败，已主动补充新键断言防止回归。
 - `npm run verify` 全绿（Host 契约探针、观察者与状态文件测试）；验证前清理了系统自动重建的 `.DS_Store`。`plugin_manager.list_bundles` 显示本 bundle 为 `enabled: true` 且无 `error`。
-- **待重启**：当前 Host 进程尚未载入该插件，设置页、通知与 SSE 需重启 DSH 后确认。
+- **运行期验证（2026-12-27 重启后）**：`plugin_manager.list_plugins` 中 `include:dsh-system-notification` 为 `enabled: true`、`fiberPhase: active`、无错误；`list_bundles` 中本 bundle 版本 `0.1.2`、`enabled: true`、`error: null`；`/dsh-system-notification/api/state` 探测返回 `401 unauthorized`；用户确认 UI 无错误。未主动触发系统通知，以免打扰。
